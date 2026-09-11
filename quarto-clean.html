@@ -6,12 +6,12 @@
 <script src="quarto-clean_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="quarto-clean_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="quarto-clean_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="quarto-clean_files/libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.9.38">
+<link href="quarto-clean_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
 
   <meta name="author" content="Andrea Dziubek">
-  <meta name="dcterms.date" content="2026-06-10">
-  <title>Advanced Numerical Methods for Materials and Manufacturing – (in 10 minutes?)</title>
+  <meta name="dcterms.date" content="2026-09-20">
+  <title>Advanced Numerical Methods</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -21,10 +21,13 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -33,7 +36,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="quarto-clean_files/libs/revealjs/dist/theme/quarto-0e9e4a2dc167c6f0fdb76fe964182d6c.css">
+  <link rel="stylesheet" href="quarto-clean_files/libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
   <link rel="stylesheet" href="custom.css">
   <link href="quarto-clean_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="quarto-clean_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -127,53 +130,52 @@
     }
   </style>
 </head>
-<body class="quarto-dark">
-<script src="mathjax-config.js"></script>
+<body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Advanced Numerical Methods for Materials and Manufacturing – (in 10 minutes?)</h1>
-  <p class="subtitle">Background, Motivation, Path</p>
+  <h1 class="title">Advanced Numerical Methods</h1>
+  <p class="subtitle"><span class="smaller-subtitle"> &nbsp; for &nbsp; </span> Materials and Manufacturing <span class="smaller-subtitle"> <br> (in 30 minutes?) </span></p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Andrea Dziubek <a href="https://orcid.org/0000-0002-7276-8145" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a>
+Andrea Dziubek <a href="https://orcid.org/0000-0002-7276-8145" class="quarto-title-author-orcid" aria-label="ORCID profile for Andrea Dziubek"> <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a>
 </div>
 <div class="quarto-title-author-email">
 <a href="mailto:dziubea@sunypoly.edu">dziubea@sunypoly.edu</a>
 </div>
         <p class="quarto-title-affiliation">
-            Department of Mathematics at SUNY Polytechnic Institute
+            Department of Mathematics, SUNY Polytechnic Institute, Utica
           </p>
     </div>
 </div>
 
-  <p class="date">June 10, 2026</p>
+  <p class="date">2026-09-20</p>
 </section>
-<section id="section" class="slide level2" style="margin-top: -40px; font-size: 0.75em">
+<section id="section" class="slide level2" style="margin-top: -20px; font-size: 0.75em">
 <h2></h2>
-<p><a href="https://orcid.org/0000-0002-7276-8145">ORCID Profile</a></p>
+<p>Original and Translational Research in Computational Mathematical Physics</p>
+<p><a href="https://people.sunypoly.edu/~dziubea/#activities">Research (original and translational)</a></p>
 <ul>
-<li>Associate Professor at SUNY Poly</li>
-<li>GMSPD: organizing workshops (2010 - 2025)</li>
-<li>Few <em>cool</em> publications including a book translation (Tensor Analysis)</li>
+<li>Numerical Solutions of PDEs on Curved Surfaces</li>
+<li>Theoretical Mechanics/Physics and Differential Geometry = GM</li>
+<li>Structure Preserving Numerical Discretizations = SPD</li>
+<li><span class="bg" style="--col: rgb(94, 11, 113)">AI and Robotics (CESSAIR)</span> <!--  U.S. Army's Transformation Decision Analysis Center --></li>
 </ul>
-<p><a href="https://www.sunypoly.edu/academics/majors-and-programs/mathematics.html">SUNY Poly Mathematics Stories</a></p>
+<p><a href="https://orcid.org/0000-0002-7276-8145">ORCID</a></p>
 <ul>
-<li>TU Berlin / Germany connection</li>
-<li>Undergraduates: MAT 460, SURP, HRUMC, Independent Study, etc.</li>
+<li>Associate Professor, Chair</li>
+<li>GMSPD: organizing workshops (2010 - 2025)</li>
+<li>Few, but <em>cool</em> publications including book translation (Tensor Analysis)</li>
+</ul>
+<p><a href="https://www.sunypoly.edu/academics/majors-and-programs/mathematics.html">SUNY Poly</a></p>
+<ul>
+<li>TU Berlin, Germany</li>
+<li>Undergraduate : MAT 460, SURP, HRUMC, Independent Study, etc.</li>
 <li>GMSPD: talks, workshops, conferences, student presentations, etc.</li>
 </ul>
-<p><a href="https://people.sunypoly.edu/~dziubea/">Personal Website: Research Interests</a></p>
-<ul>
-<li>Structure Preserving Numerical Methods (Discretizations) = SPD</li>
-<li>Theoretical Mechanics/Physics and Differential Geometry = GM</li>
-<li><span class="bg" style="--col: rgb(94, 11, 113)">AI and Robotics (CESSAIR, TDAC)</span> <!--  U.S. Army's Transformation Decision Analysis Center --></li>
-<li>Modeling and Simulation of PDEs on Curved Surfaces (Opthalmology)</li>
-</ul>
-<p><a href="https://ngsolve.org/">NGSolve</a> – an open-source finite element library, with focus on SPD and GM (<a href="https://docu.ngsolve.org/latest/i-tutorials/wta/poisson.html">Laplace</a>, <a href="https://www-users.cse.umn.edu/~arnold/disasters/disasters.html">motivation</a>)</p>
 </section>
 <section id="section-1" class="slide level2" style="margin-top: -40px; font-size: 0.75em">
 <h2></h2>
@@ -209,6 +211,7 @@ Geometric Mechanics
 <li>Why not double major in Math/Physics and Engineering/Science — often less than one year extra</li>
 <li>Or add a minor in Math, Physics, Applied Computational Math, Finance, …</li>
 </ul>
+<p><a href="https://ngsolve.org/">NGSolve</a> – an open-source finite element library, with focus on SPD and GM (<a href="https://docu.ngsolve.org/latest/i-tutorials/wta/poisson.html">Laplace</a>, <a href="https://www-users.cse.umn.edu/~arnold/disasters/disasters.html">motivation</a>)</p>
 </section>
 <section id="computational-mathematical-physics-happiness" class="slide level2" style="margin-top: -40px; font-size: 0.75em">
 <h2>Computational Mathematical Physics = Happiness</h2>
@@ -312,7 +315,7 @@ quarto use template grantmcdermott/quarto-revealjs-clean-demo
       // https://revealjs.com/config/
       Reveal.initialize({
 'controlsAuto': true,
-'previewLinksAuto': false,
+'previewLinksAuto': true,
 'pdfSeparateFragments': false,
 'autoAnimateEasing': "ease",
 'autoAnimateDuration': 1,
@@ -472,7 +475,7 @@ quarto use template grantmcdermott/quarto-revealjs-clean-demo
         margin: 0.1,
 
         math: {
-          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js',
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],

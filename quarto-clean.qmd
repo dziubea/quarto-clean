@@ -1,49 +1,58 @@
 ---
-title: Advanced Numerical Methods for Materials and Manufacturing -- (in 10 minutes?)
-subtitle: Background, Motivation, Path
+title: "Advanced Numerical Methods" 
+subtitle: "<span class='smaller-subtitle'> &nbsp; for &nbsp; </span> Materials and Manufacturing <span class='smaller-subtitle'> <br> (in 30 minutes?) </span> " 
 format:
-  clean-revealjs:
-    theme: dark
+  revealjs:
+    theme: default # moon simple left dark
     css: custom.css
+    slide-number: true
+    preview-links: auto
+    #mainfont: "New Computer Modern"  # Forces beautiful, standard academic typography
+    #mainfont-weight: 400; !important;      # Makes body text noticeably thicker
+    #headingfont-weight: 200; !important;   # Makes titles and headers heavy and bold
+    #html-math-method: mathjax 
+    
 engine: knitr
 author:
   - name: Andrea Dziubek
     orcid: 0000-0002-7276-8145
     email: dziubea@sunypoly.edu
-    affiliations: Department of Mathematics at SUNY Polytechnic Institute 
-date: last-modified
+    affiliations: Department of Mathematics, SUNY Polytechnic Institute, Utica 
+date: "September 20, 2026"
 ---
 
-## {style="margin-top: -40px; font-size: 0.75em"}
+## {style="margin-top: -20px; font-size: 0.75em"}
 
-[ORCID Profile](https://orcid.org/0000-0002-7276-8145)
+Original and Translational Research in Computational Mathematical Physics
 
-- Associate Professor at SUNY Poly
+
+[Research (original and translational)](https://people.sunypoly.edu/~dziubea/#activities)
+
+- Numerical Solutions of PDEs on Curved Surfaces
+- Theoretical Mechanics/Physics and Differential Geometry = GM 
+- Structure Preserving Numerical Discretizations = SPD
+- [AI and Robotics (CESSAIR)]{.bg style="--col: rgb(94, 11, 113)"} 
+    <!--  U.S. Army's Transformation Decision Analysis Center -->
+
+[ORCID](https://orcid.org/0000-0002-7276-8145)
+
+- Associate Professor, Chair
 - GMSPD: organizing workshops (2010 - 2025) 
-- Few *cool* publications including a book translation (Tensor Analysis)
+- Few, but *cool* publications including book translation (Tensor Analysis)
 
-[SUNY Poly Mathematics Stories](https://www.sunypoly.edu/academics/majors-and-programs/mathematics.html)
+[SUNY Poly](https://www.sunypoly.edu/academics/majors-and-programs/mathematics.html)
 
-- TU Berlin / Germany connection
-- Undergraduates: MAT 460, SURP, HRUMC, Independent Study, etc. 
+- TU Berlin, Germany
+- Undergraduate : MAT 460, SURP, HRUMC, Independent Study, etc. 
 - GMSPD: talks, workshops, conferences, student presentations, etc.
 
-[Personal Website: Research Interests](https://people.sunypoly.edu/~dziubea/)
-
-- Structure Preserving Numerical Methods (Discretizations) = SPD
-- Theoretical Mechanics/Physics and Differential Geometry = GM 
-- [AI and Robotics (CESSAIR, TDAC)]{.bg style="--col: rgb(94, 11, 113)"} 
-    <!--  U.S. Army's Transformation Decision Analysis Center -->
-- Modeling and Simulation of PDEs on Curved Surfaces (Opthalmology)
-
-[NGSolve](https://ngsolve.org/) -- an open-source finite element library, with focus on SPD and GM 
-([Laplace](https://docu.ngsolve.org/latest/i-tutorials/wta/poisson.html), [motivation](https://www-users.cse.umn.edu/~arnold/disasters/disasters.html))
- 
 
 
 ## {style="margin-top: -40px; font-size: 0.75em"}
 
 <h3 style="color: #ff8c00">Structure Preserving Discretizations</h3>
+
+
 
 - Addresses two issues in multivariable calculus:
   - The cross product is only defined in $\mathbb{R}^3$
@@ -66,6 +75,12 @@ date: last-modified
 - Most important courses: Linear Algebra, Calculus III, Numerical Methods, plus one more CMP 
 - Why not double major in Math/Physics and Engineering/Science — often less than one year extra
 - Or add a minor in Math, Physics, Applied Computational Math, Finance, ...
+
+
+
+[NGSolve](https://ngsolve.org/) -- an open-source finite element library, with focus on SPD and GM 
+([Laplace](https://docu.ngsolve.org/latest/i-tutorials/wta/poisson.html), [motivation](https://www-users.cse.umn.edu/~arnold/disasters/disasters.html))
+ 
 
 
 ## Computational Mathematical Physics = Happiness {style="margin-top: -40px; font-size: 0.75em"}

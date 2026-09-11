@@ -1,18 +1,77 @@
+
+.reveal #title-slide .title {
+  font-size: 2em;
+  color: #002b36;
+  font-weight: 700;
+}
+.reveal #title-slide .subtitle {
+  margin-top: 1em;
+  font-size: 1.5em;
+  color: #002b36;
+}
+.reveal .smaller-subtitle {
+  font-size: 0.7em;
+  color: #002b36;
+}
+.reveal .tiny-subtitle {
+  font-size: 0.4em;
+  color: #36566f;
+}
+.reveal #title-slide .subtitle {
+  margin-top: 1em;
+}
+
+.reveal {
+  color: #243447;
+  font-family: "Aptos", "Segoe UI", sans-serif;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  color: #002b36;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.reveal a {
+  color: #ff8c00;
+}
+
+.reveal strong {
+  color: #002b36;
+}
+
+.reveal .subtitle {
+  color: #002b36;
+  font-size: 0.8em;
+}
+
+
+.reveal #title-slide .date {
+  font-size: 0.7em;
+  margin-top: 1em;
+  white-space: nowrap;
+}
+.reveal #title-slide .date::after {
+  content: " - Union College Mathematics Conference";
+}
+
+
 .reveal h2 { color: 
 #ff8c00; }
 
 .reveal ul {
   margin-top: 0px;
 }
-
 .reveal ul li {
   margin-bottom: 2px;
 }
-
 .reveal p {
   margin-bottom: 0px;
 }
-
 .reveal p + ul {
   margin-top: 0px;
 }
+
