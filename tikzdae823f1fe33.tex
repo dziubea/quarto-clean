@@ -1,0 +1,54 @@
+\documentclass[
+%% TIKZ_CLASSOPTION %%
+tikz
+]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{matrix}
+%% EXTRA_TIKZ_PREAMBLE_CODE %%
+\begin{document}
+%% TIKZ_CODE %%
+\usetikzlibrary{arrows.meta, decorations.markings, backgrounds}
+\begin{tikzpicture}[background rectangle/.style={fill={rgb,255:red,34;green,32;blue,37}}, show background rectangle]
+
+  \definecolor{teal}{RGB}{0,210,210}
+  \definecolor{purple}{RGB}{200,100,255}
+  \definecolor{orange}{RGB}{255,160,50}
+  \definecolor{lgray}{RGB}{200,200,200}
+
+  % reference body
+  \draw[thick, lgray] (0,0) rectangle (2.5,2.5);
+  \node[white] at (1.25, 2.8) {\small Reference $\mathcal{B}_0$};
+
+  % material point with triad
+  \fill[white] (1.25,1.25) circle (0.06);
+  \draw[->, thick, teal]   (1.25,1.25) -- (2.0, 1.25) node[right, teal]{\small $\mathbf{e}_1$};
+  \draw[->, thick, purple] (1.25,1.25) -- (1.25, 2.0) node[above, purple]{\small $\mathbf{e}_2$};
+
+  % arrow to deformed body
+  \draw[->, thick, white] (3.0, 1.25) -- (4.2, 1.25) node[midway, above, white]{\small $\varphi$};
+
+  % deformed body
+  \draw[thick, lgray] (4.5,0.2) .. controls (5.0,0) and (6.5,0.5) .. (7.0,1.0)
+                         .. controls (7.5,1.5) and (7.2,2.8) .. (6.5,2.8)
+                         .. controls (5.5,3.0) and (4.5,2.5) .. (4.5,0.2);
+  \node[white] at (5.75, 3.2) {\small Deformed $\mathcal{B}$};
+
+  % deformed point with rotated triad
+  \fill[white] (5.75,1.5) circle (0.06);
+  \draw[->, thick, teal]   (5.75,1.5) -- (6.5,  1.8) node[right, teal]{\small $R\mathbf{e}_1$};
+  \draw[->, thick, purple] (5.75,1.5) -- (5.45, 2) node[above, purple]{\small $R\mathbf{e}_2$};
+
+  % rotation arrow
+  %\draw[->, thick, orange] (5.75,1.5) arc (0:50:0.5);
+  \node[right, orange] at (5, 1) {\small $R \in SO(3)$};
+  
+
+  % displacement vector
+  \draw[->, dashed, orange] (1.25,1.25) .. controls (2.5,0.5) .. (5.75,1.5)
+    node[midway, below, orange]{\small $\mathbf{u}$};
+
+  % label
+  \node[white] at (3.5, -0.5) {$(\mathbf{u}, R)$ : displacement + microrotation};
+
+\end{tikzpicture}
+\end{document}

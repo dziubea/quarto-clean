@@ -1,17 +1,21 @@
 ---
 title: "Advanced Numerical Methods" 
-subtitle: "<span class='smaller-subtitle'> &nbsp; for &nbsp; </span> Materials and Manufacturing <span class='smaller-subtitle'> <br> (in 30 minutes?) </span> " 
+subtitle: "<span class='smaller-subtitle'> &nbsp; for &nbsp; </span> Materials and Manufacturing <span class='smaller-subtitle' style='color: #a0a0a0;'> <br> (in 30 minutes?) </span> " 
 format:
   revealjs:
     theme: default # moon simple left dark
     css: custom.css
+    toc: false
     slide-number: true
     preview-links: auto
+    #math: mathjax
+    html-math-method: mathjax 
+    #html-math-methods: katex
+    jupyter: python3
+    embed-resources: true
     #mainfont: "New Computer Modern"  # Forces beautiful, standard academic typography
     #mainfont-weight: 400; !important;      # Makes body text noticeably thicker
-    #headingfont-weight: 200; !important;   # Makes titles and headers heavy and bold
-    #html-math-method: mathjax 
-    
+    #headingfont-weight: 200; !important;   # Makes titles and headers heavy and bold 
 engine: knitr
 author:
   - name: Andrea Dziubek
@@ -21,319 +25,432 @@ author:
 date: "September 20, 2026"
 ---
 
-## {style="margin-top: -20px; font-size: 0.75em"}
 
-Original and Translational Research in Computational Mathematical Physics
+## {style="font-size: 0.75em"}
 
+[About me](https://orcid.org/0000-0002-7276-8145)
 
-[Research (original and translational)](https://people.sunypoly.edu/~dziubea/#activities)
+- TU Berlin, Germany (PhD) -  SUNY Poly, Math (Assoc. Prof., Chair)
+- Few but *cool* publications, book translation (Tensor Analysis)
+- SPD community, GMSPD workshops (2010 - 2025) 
 
-- Numerical Solutions of PDEs on Curved Surfaces
+[Research in numerical solutions of PDEs on curved surfaces](https://people.sunypoly.edu/~dziubea/#activities)
+
 - Theoretical Mechanics/Physics and Differential Geometry = GM 
 - Structure Preserving Numerical Discretizations = SPD
-- [AI and Robotics (CESSAIR)]{.bg style="--col: rgb(94, 11, 113)"} 
-    <!--  U.S. Army's Transformation Decision Analysis Center -->
-
-[ORCID](https://orcid.org/0000-0002-7276-8145)
-
-- Associate Professor, Chair
-- GMSPD: organizing workshops (2010 - 2025) 
-- Few, but *cool* publications including book translation (Tensor Analysis)
+- AI and Robotics (CESSAIR)
 
 [SUNY Poly](https://www.sunypoly.edu/academics/majors-and-programs/mathematics.html)
 
-- TU Berlin, Germany
-- Undergraduate : MAT 460, SURP, HRUMC, Independent Study, etc. 
-- GMSPD: talks, workshops, conferences, student presentations, etc.
+- [**Computational Mathematical Physics**]{.fg style="--col: #0f766e"},  Applied Math, Pure Math
+- Ugrad: Math Major and several Minors, REU (SURP, HRUMC, conferences)    
+Grad: CMM Certificate, MS (coming)
 
 
+## {style="margin-top: -20px;font-size: 0.75em"}
+::: {.geometric-table}
 
-## {style="margin-top: -40px; font-size: 0.75em"}
-
-<h3 style="color: #ff8c00">Structure Preserving Discretizations</h3>
-
-
-
-- Addresses two issues in multivariable calculus:
-  - The cross product is only defined in $\mathbb{R}^3$
-  - A conservative vector field has a potential — the converse requires
-    simply connected topology
-- Natural next step after Calculus III: exterior calculus and vector-valued differential forms
-  - De Rham complex, Hodge decomposition, harmonic forms
-- Two main approaches:
-  - Discrete Exterior Calculus (DEC) and Finite Element Exterior Calculus (FEEC)
-
-<h3 style="color: #ff8c00">Geometric Mechanics</h3>
-
-- Classical continuum mechanics vs. vector bundle field theories
-  (Cosserat, micromorphic, ...)
-- Riemannian geometry: mechanics, fluids, materials, EM, GR
-- Riemann-Cartan: materials with defects, plasticity, ECT
-
-[Humble Advice](https://www.sunypoly.edu/academics/majors-and-programs/mathematics.html)
-
-- Most important courses: Linear Algebra, Calculus III, Numerical Methods, plus one more CMP 
-- Why not double major in Math/Physics and Engineering/Science — often less than one year extra
-- Or add a minor in Math, Physics, Applied Computational Math, Finance, ...
+| Physics  | Math  | History |
+|---|---|---|
+| **Classical Mechanics**  | calculus, ODEs | Newton, Leibniz [(1660s–80s)]{.hist-date} <br>Euler, Lagrange [(1750s–80s)]{.hist-date} |
+| **Elasticity <br> Fluids**| vector calculus, PDEs, <span class="orange">tensor calculus</span> | Navier [(1821)]{.hist-date}, Cauchy [(1822–27)]{.hist-date} <br> Green [(1839)]{.hist-date}, Euler, Stokes |
+| **Electromagnetism** | vector calculus  → <br> <span class="orange">differential forms, exterior calculus </span>| Faraday [(1831)]{.hist-date}, Gauss [(1830s)]{.hist-date} <br> Maxwell [(1861–73)]{.hist-date}; Cartan [(1899–1922)]{.hist-date} |
+| **Thermodynamics** <br> **Statistical ME** | ODEs and <span class="teal">***Probability***</span> | Carnot [(1824)]{.hist-date}, Clausius [(1850–65)]{.hist-date}, <br> Boltzmann [(1877)]{.hist-date}, Gibbs [(1902)]{.hist-date} |
+| **Quantum Mechanics** | functional analysis, linear <br> operators, Hilbert spaces | Schrödinger, Heisenberg [(1925–26)]{.hist-date} <br> von Neumann [(1932)]{.hist-date} |
+| **General Relativity** | <span class="orange">differential geometry <br> (Riemannian), tensor analysis </span> | Riemann [(1854)]{.hist-date}, Ricci [(1888–1900)]{.hist-date}, <br> Levi-Civita [(1900–17)]{.hist-date}, Einstein [(1915)]{.hist-date} |
+| **Materials**<br> (Defects, Plasticity) | Riemann–Cartan geometry <br> (torsion, curvature) | Cartan [(1920s)]{.hist-date}, Kondo [(1949–52)]{.hist-date}, <br> Bilby [(1955)]{.hist-date}, Kröner [(1950s–60s)]{.hist-date} |
+| **Micromorphic Materials** | vector bundle field theories <br>(director fields) | E.&F. Cosserat [(1909)]{.hist-date}, Ericksen [(1961–62)]{.hist-date} <br> Eringen, Mindlin [(1964)]{.hist-date} |
+| <span class="orange">**Geometric Mechanics**</span> | <span class="orange">differential geometry</span>, symplectic geometry, <span class="orange">exterior calculus</span> | Poincaré [(1901)]{.hist-date} → V. Arnold [(1960s–70s)]{.hist-date}, <br> Marsden [(1970s–2000s)]{.hist-date}|
+:::
 
 
+## {style="margin-top: -20px;font-size: 0.75em"}
+::: {.methods-table}
 
-[NGSolve](https://ngsolve.org/) -- an open-source finite element library, with focus on SPD and GM 
+| Computational Math | Structure Preserved | History |
+|---|---|---|
+| **Variational Principles**<br>(Calculus of Variations) | minimize (extremize) energy or stationary action | Euler, Lagrange [(1750s)]{.hist-date} → <br> Hamilton [(1830s)]{.hist-date} |
+| **Classical FEM**<br>(Galerkin/Ritz) | weak form, minimize energy<br> (no structure preserved) | Ritz [(1908)]{.hist-date}, Galerkin [(1915)]{.hist-date} → <br> Turner, Clough, Martin, Topp [(1956)]{.hist-date} |
+| **Whitney Forms** <br>**Finite Elements** | <span class="orange">discrete differential forms<br>on simplicial complexes</span> | Whitney [(1957)]{.hist-date} → <br> Kotiuga [(1984)]{.hist-date}, Bossavit [(1988)]{.hist-date} |
+| <span class="orange">**Discrete Exterior** <br> **Calculus (DEC)**</span>| <span class="orange">exterior calculus on <br> simplicial/cell complexes <span> | Hirani [(2003)]{.hist-date}, <br> Desbrun, Marsden |
+| <span class="violet">**Finite Element Exterior<br>Calculus (FEEC)**</span> | <span class="violet">de Rham complex,<br> Hodge decomposition</span> | D.N. Arnold, Falk, Winther <br> [(2006, unifying framework)]{.hist-date} |
+| **Symplectic /<br>Variational Integrators** | symplectic structure,<br>discrete Lagrangian mechanics | Veselov [(1988)]{.hist-date} → <br> Marsden, West [(2001)]{.hist-date} |
+| **Lie Group /<br>Discrete Euler–Poincaré** | Lie group structure,<br>reduction by symmetry | Munthe-Kaas [(1998)]{.hist-date} → <br> Marsden, Pekarsky, Shkoller [(1999)]{.hist-date} |
+| **Metriplectic<br>Integrators** | combine symplectic +<br>dissipative (metric) structure | Kaufman, Morrison [(1984)]{.hist-date} → <br> Kraus, Hirvijoki [(2017)]{.hist-date} |
+| | | |
+| <span class="teal">**Optimal Control Theory** <br>(PMP, HJB) </span>| Hamiltonian structure, <span class="teal">*stochastic <br> (Markov)*</span>, optimality conditions | Pontryagin et al. [(1956)]{.hist-date}, Bellman [(1957)]{.hist-date} → Howard [(1960)]{.hist-date}, Watkins [(1989, **RL**)]{.hist-date} |
+:::
+
+
+## {style="margin-top: -10px; font-size: 0.75em"}
+
+- <span class="orange">**Discrete Exterior Calculus (DEC)**</span>
+
+  Exterior calculus on simplicial/cell complexes
+
+  *Calc III: Cross product only defined in $\mathbb{R}^3$ → differential forms*    
+
+  TODO: Write equations of fluids, elasticity, etc. in exterior calculus 
+<br><br>
+- <span class="violet">**Finite Element Exterior Calculus (FEEC)**</span>
+
+  de Rham complex, Hodge decomposition, harmonic forms
+
+  *Calc III: A conservative vector field has a potential <br>
+  — Converse requires simply connected domain <span class="violet">**(topology)***</span>
+<br><br>
+- <span class="teal">**Optimal Control Theory (OCT) and *Artificial Intelligence (AI)* **</span>
+
+  Hamiltonian structure, stochastic (Markov) optimality conditions
+
+  *Calc III: Lagrange multipliers for constrained optimization →<br>
+  Pontryagin's Maximum Principle, Hamilton–Jacobi–Bellman* <br>
+  → Reinforcement Learning
+
+
+## <span class="orange">**Stokes' theorem in exterior calculus language**</span> {style="margin-top: -10px; font-size: 0.68em;"}
+
+::: {style="color: black; font-size: 1.8em; text-align: center;"}
+$$\int_\Omega \text{d}\omega = \int_{\partial\Omega} \omega$$
+:::
+
+<br>
+
+$\omega$ is a differential $k$-form field
+
+$\text{d}$ is the exterior derivative
+
+$\Omega$ is the domain and $\partial\Omega$ is the boundary of the domain
+
+$\int$ is either $\int$, $\iint$, $\iiint$, 
+or difference of a scalar function evaluated at endpoints of curve
+
+<br>
+
+*Differential forms are coordinate independent and hide the clutter of coordinates.* \   
+*EC separates metric independent operators (wedge product, contraction, pullback, and exterior derivative) from metric dependent operators (Hodge star, sharp, flat).*
+
+## <span class="orange">**Exterior Calculus unifies integral theorems**</span> {style="margin-top: -10px; font-size: 0.68em;"}
+
+- The coefficients of the 1-form <span class="orange">$\ast \text{d}\alpha$</span> are the components of <span class="orange">curl $\langle A,B,C\rangle$</span>
+
+  ::: {style="font-size: 0.75em; margin-bottom: 1.2em;"}
+  $$
+  \begin{aligned}
+  \underset{\underset{1}{\uparrow}}{\ast} \underset{\underset{2}{\uparrow}}{\text{d}} \underset{\underset{1}{\uparrow}}{\alpha}
+  &= \ast \text{d}\left(A\,\text{d}x + B\,\text{d}y + C\,\text{d}z\right)\\[-1ex]
+  &= \ast\left[\left(\frac{\partial C}{\partial y}-\frac{\partial B}{\partial z}\right){\color{#ff8c00}{\text{d}y\wedge \text{d}z}}
+  - \left(\frac{\partial A}{\partial z}-\frac{\partial C}{\partial x}\right){\color{#ff8c00}{\text{d}x\wedge \text{d}z}}
+  + \left(\frac{\partial B}{\partial x}-\frac{\partial A}{\partial y}\right){\color{#ff8c00}{\text{d}x\wedge \text{d}y}}\right]\\[1ex]
+  &= \left(\frac{\partial C}{\partial y}-\frac{\partial B}{\partial z}\right){\color{#ff8c00}{\text{d}x}}
+  + \left(\frac{\partial A}{\partial z}-\frac{\partial C}{\partial x}\right){\color{#ff8c00}{\text{d}y}}
+  + \left(\frac{\partial B}{\partial x}-\frac{\partial A}{\partial y}\right){\color{#ff8c00}{\text{d}z}}
+  \end{aligned}
+  $$
+  :::
+
+
+- The 0-form <span class="orange">$\ast \text{d}\!\ast\!\alpha$</span> is <span class="orange">div $\langle A,B,C\rangle$</span>
+
+  ::: {style="font-size: 0.75em; margin-bottom: -.3em;"}
+  $$
+  \begin{aligned}
+  \ast\alpha &= A\,{\color{#ff8c00}{\text{d}y\wedge \text{d}z}} - B\,{\color{#ff8c00}{\text{d}x\wedge \text{d}z}} + C\,{\color{#ff8c00}{\text{d}x\wedge \text{d}y}} \\[1ex]
+  \underset{\underset{3}{\uparrow}}{\text{d}}\!\underset{\underset{2}{\uparrow}}{\ast}\!\underset{\underset{1}{\uparrow}}{\alpha}
+  &= \left(\frac{\partial A}{\partial x}+\frac{\partial B}{\partial y}+ \frac{\partial C}{\partial z}\right){\color{#ff8c00}{\text{d}x\wedge \text{d}y\wedge \text{d}z}}
+  \end{aligned}
+  $$
+  :::
+
+
+- The Laplace operator <span class="orange">$\Delta f = \text{div grad } f$</span> is the 0-form <span class="orange">$\ast \text{d}\!\ast\!\text{d} f$</span>
+
+  ::: {style="font-size: 0.75em; margin-bottom: -1.4em;"}
+  $$
+  \underset{\underset{0}{\uparrow}}{\ast}\underset{\underset{3}{\uparrow}}{\text{d}}\!\underset{\underset{2}{\uparrow}}{\ast}\!\underset{\underset{1}{\uparrow}}{\text{d}}f = \frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}+ \frac{\partial^2 f}{\partial z^2}
+  $$
+  :::
+
+*Contraction, pullback, push forward, exterior covariant derivative, Lie derivative*
+
+
+## <span class="orange">**Cross product as a covector valued differential 2-form **</span> {style="margin-top: -10px; font-size: 0.68em;"}
+
+<div style="margin: 1.2em 0;">
+<span class="orange">Interior product</span> of vector and k-form is a k-1 form (contraction) \   
+
+$\displaystyle \iota_\mathbf{v}\beta^k(\mathbf{A}_2,...,\mathbf{A}_k) = \beta^k(\mathbf{v},\mathbf{A}_2,...,\mathbf{A}_k)$
+</div>
+
+<div style="margin: 1.2em 0;">
+<span class="orange">Interior product of vector with volume form</span> \  
+
+$\displaystyle \iota_\mathbf{v} vol^3 = \sqrt{g} (v^1\,\text{d}x^2\wedge \text{d}x^3 +v^2\,\text{d}x^3\wedge \text{d}x^1 +v^3\,\text{d}x^1\wedge \text{d}x^2)$
+</div>
+
+<div style="margin: 1.2em 0;">
+<span class="orange">Area two-form</span> spanned by $\mathbf{A}$ and $\mathbf{B}$ is &nbsp;$\displaystyle \iota_\mathbf{N} vol^3(\mathbf{A},\mathbf{B}) = vol^3(\mathbf{N},\mathbf{A},\mathbf{B})$
+</div>
+
+<div style="margin: 1.2em 0;">
+<span class="orange">Triple product</span> &nbsp;$\displaystyle (\mathbf{A}\times\mathbf{B})\cdot\mathbf{C}$&nbsp; is a 1-form that takes a third vector \
+
+$\displaystyle  -\mathrm{vol}^3(\mathbf{B},\mathbf{A},\mathbf{C}) = (-\iota_\mathbf{B}\mathrm{vol}^3)(\mathbf{A},\mathbf{C}) = -\beta^2(\mathbf{A},\mathbf{C}) = (-\iota_\mathbf{A}\beta^2)(\mathbf{C})$ \
+
+<div style="margin: 1.2em 0;">
+Write 2-form as  &nbsp; <span style="border: 2px solid black; padding: 0.2em 0.75em; display: inline-block;">$\chi_*(\mathbf{A},\mathbf{B}) := (\mathbf{A}\times\mathbf{B})_* = -\iota_\mathbf{A}\beta^2 = -\iota_\mathbf{A}[\iota_\mathbf{B}\mathrm{vol}^3]$</span>
+</div>
+
+<div style="margin: 0 0 .2 0;">
+<span class="orange">Cross product is a covector valued 2-form</span> 
+
+<div style="display: flex; align-items: center; justify-content: space-between; margin: 0.2 0.2 0.2em 0.2;"> 
+<span style="border: 2px solid black; padding: 0.2em 0.75em; display: inline-block;">$\chi_*(\mathbf{A},\mathbf{B})_j = (\mathbf{A}\times\mathbf{B})_j$</span> 
+<span style="text-align: right;"> &nbsp;&nbsp;&nbsp; Exterior covariant derivative, Lie derivative (Frankel) </span> 
+</div>
+
+</div>
+
+</div>
+
+
+## <span class="violet">**Maxwell: Gauss, Faraday,  Ampère–Maxwell**</span> {style="margin-top: -10px; font-size: 0.65em;"}
+
+::: {.columns}
+
+::: {.column width="85%"}
+
+$$
+\begin{alignat*}{3}
+\nabla\cdot(\varepsilon\mathbf{E}) &= \rho  &&
+\nabla\times\mathbf{E} + \mu\frac{\partial \mathbf{H}}{\partial t} &&= 0\\
+\nabla\cdot(\mu\mathbf{H}) &= 0  &\qquad&
+\nabla\times\mathbf{H} -\varepsilon\frac{\partial \mathbf{E}}{\partial t} &&= \mathbf{J}
+\end{alignat*}
+$$
+
+::: {style="font-size: 0.7em;"}
+Electric field strength $\mathbf{E}$, magnetic field strength $\mathbf{H}$,
+charge density $\rho$, current density $\mathbf{J}$, <br> (electric) permittivity $\varepsilon$, (magnetic) permeability $\mu$
+:::
+
+<span class="violet">Maxwell eigenvalue problem:</span> $\mathbf{J}=\mathbf{0},\rho=0$
+
+let $\mathbf{E}(r,t)=\Re[\mathbf{E}(r)e^{i\omega t}]$ and $\mathbf{H}(r,t)= \Re[\mathbf{H}(r)e^{i\omega t}]$
+
+$$
+\begin{alignat*}{3}
+\nabla\cdot(\varepsilon\mathbf{E}) &= 0 &\qquad&
+\nabla\times\mathbf{E} &&= -i\omega\,\mu\mathbf{H}\\
+\nabla\cdot(\mu\mathbf{H}) &= 0 &&
+\nabla\times\mathbf{H} &&= i\omega\,\varepsilon\mathbf{E}
+\end{alignat*}
+$$
+
+take curl of Faraday, subst. Ampère, let $\varepsilon,\mu=1$: 
+
+$$
+\nabla\times\nabla\times\mathbf{E} = \omega^2\,\mathbf{E}
+$$
+
+$\nabla\times\nabla\times\mathbf{E} =\nabla(\nabla\cdot\mathbf{E})-\nabla^2\mathbf{E}$ &nbsp; and <span class="violet">Gauss:</span> $-\nabla^2\mathbf{E}= \omega^2\,\mathbf{E}$ 
+
+:::
+
+::: {.column width="15%"}
+
+![](figures/VFPt_charges_plus_minus_thumb.svg){width="95%"}
+<span style="font-size: 0.5em;">
+electric field <br> lectric charges 
+</span>
+![](figures/VFPt_dipole_magnetic1.svg){width="95%"}
+<span style="font-size: 0.5em;">
+magnetic field
+</span>
+![](figures/Electromagnetic_wave_EN.svg.png){width="95%"}
+<span style="font-size: 0.5em;">
+emag wave
+</span>
+
+<span style="font-size: 0.5em;">
+Wikimedia <br>
+gauge, spacetime, EC
+</span>
+:::
+
+:::
+
+
+## <span class="violet">**Stokes: de Rham complex, harmonic forms, topology **</span> {style="margin-top: -10px; font-size: 0.68em;"}
+
+<div style="margin: 1em 0;">
+Graded vector spaces $V^k$ with linear operators $\text{d}^k:V^k\mapsto V^{k+1}$
+
+<span class="violet">Complex:</span> $\text{d}^k V^k \subset V^{k+1}$ and $\text{d}^{k+1}\text{d}^k = 0$
+
+<span class="violet">Range in nullspace</span> $\mathcal{R}(\text{d}^{k-1}) \subset \mathcal{N}(\text{d}^k)$, <span class="violet">exact:</span> $\mathcal{N}(\text{d}^k) = \mathcal{R}(\text{d}^{k-1})$
+
+<span class="violet">Cohomology:</span> $\mathcal{H}^k:= \mathcal{N}(\text{d}^k)/\mathcal{R}(\text{d}^{k-1})$ 
+</div>
+
+<div style="margin: 1em 0;">
+<span style="float:right; font-size: 0.7em;">
+$L^2$ functions (square integrable), Hilbert space (inner product, norm, metric), (closed densely defined) unbounded operators, Sobolev space (graph norm, weak derivatives):  integration by parts, essential/natural boundary conditions, pairing (UBO,VS)<br></span>
+
+<span class="violet">Dual complex:</span> adjoint operators $\text{d}^*_k$, $\mathcal{R}(\text{d}^*_{k+1}) \subset \mathcal{N}(\text{d}^*_k)$, exact ($=$), cohomology
+</div>
+
+::: {style="text-align: center; margin-bottom: -1em;"}
+![](figures/HilbertComplex1a.svg){width="90%"}
+:::
+
+<span style="font-size: 0.7em;">
+$$
+\left(\operatorname{grad},H^1\right)^*\!= \left(-\operatorname{div}, H_0(\operatorname{div})\right), \quad
+\left(\operatorname{curl},H(\operatorname{curl})\right)^*\!= \left(\operatorname{curl}, H_0(\operatorname{curl})\right), \quad
+\left(\operatorname{div},H(\operatorname{div})\right)^*\!= \left(-\operatorname{grad}, H_0^1\right)
+$$
+</span>
+
+[Helmholtz-Hodge decomposition (Crane)](https://www.cs.cmu.edu/~kmcrane/Projects/DGPDEC/)<br>
+
+
+## <span class="violet">**FEEC: chose correct Finite Element Spaces**</span> {style="margin-top: -10px; font-size: 0.68em;"}
+
+[NGSolve](https://ngsolve.org/) -- an open-source finite element library of the next generation -- with a focus on Structure Preserving Discretizations for PDEs on complex domains (Geometric Mechanics ).
 ([Laplace](https://docu.ngsolve.org/latest/i-tutorials/wta/poisson.html), [motivation](https://www-users.cse.umn.edu/~arnold/disasters/disasters.html))
- 
 
 
-## Computational Mathematical Physics = Happiness {style="margin-top: -40px; font-size: 0.75em"}
+::: {style="text-align: center;"}
+<div style="margin-left: 2em;">
+![](figures/HilbertComplex3.svg){width="80%"}
+</div>
+![](figures/FEspaces.svg){width="70%"}
+:::
 
-```{tikz}
-%| fig-align: center
-%| fig-width: 6
-%| fig-height: 6
-\usetikzlibrary{backgrounds}
-\begin{tikzpicture}[scale=0.6, background rectangle/.style={fill={rgb,255:red,34;green,32;blue,37}}, show background rectangle]
+[DefElement](https://defelement.org/)
 
-  % define colors for dark background
-  \definecolor{brightpurple}{RGB}{200,100,255}
-  \definecolor{brightteal}{RGB}{0,210,210}
-  \definecolor{brightgreen}{RGB}{0,200,100}
+[Jupyter: scalar Laplacian](http://localhost:8888/lab/tree/SEval_square.ipynb)
 
-  % outlines
-  \draw[thick, brightpurple] (90:1.7)  circle (2.5);
-  \draw[thick, brightteal]   (210:1.7) circle (2.5);
-  \draw[thick, brightgreen]  (330:1.7) circle (2.5);
-
-  % labels
-  \node[font=\bfseries\small, brightpurple] at (90:2.7)  {Comp};
-  \node[font=\bfseries\small, brightteal]   at (210:2.7) {Math};
-  \node[font=\bfseries\small, brightgreen]  at (330:2.7) {Physics};
-
-  % smiley face in the center
-  \draw[yellow, thick] (0,0) circle (0.35);
-  \fill[yellow] (-.15, 0.08) circle (0.05);
-  \fill[yellow] ( .15, 0.08) circle (0.05);
-  \draw[yellow, thick] (-0.15,-0.08) .. controls (-0.15,-0.22) and (0.15,-0.22) .. (0.15,-0.08);
-
-\end{tikzpicture}
-```
-
-## Cosserat (Meta) Material {style="margin-top: -40px; font-size: 0.75em"}
-
-```{tikz}
-%| fig-align: center
-%| fig-width: 8
-%| fig-height: 4
-\usetikzlibrary{arrows.meta, decorations.markings, backgrounds}
-\begin{tikzpicture}[background rectangle/.style={fill={rgb,255:red,34;green,32;blue,37}}, show background rectangle]
-
-  \definecolor{teal}{RGB}{0,210,210}
-  \definecolor{purple}{RGB}{200,100,255}
-  \definecolor{orange}{RGB}{255,160,50}
-  \definecolor{lgray}{RGB}{200,200,200}
-
-  % reference body
-  \draw[thick, lgray] (0,0) rectangle (2.5,2.5);
-  \node[white] at (1.25, 2.8) {\small Reference $\mathcal{B}_0$};
-
-  % material point with triad
-  \fill[white] (1.25,1.25) circle (0.06);
-  \draw[->, thick, teal]   (1.25,1.25) -- (2.0, 1.25) node[right, teal]{\small $\mathbf{e}_1$};
-  \draw[->, thick, purple] (1.25,1.25) -- (1.25, 2.0) node[above, purple]{\small $\mathbf{e}_2$};
-
-  % arrow to deformed body
-  \draw[->, thick, white] (3.0, 1.25) -- (4.2, 1.25) node[midway, above, white]{\small $\varphi$};
-
-  % deformed body
-  \draw[thick, lgray] (4.5,0.2) .. controls (5.0,0) and (6.5,0.5) .. (7.0,1.0)
-                         .. controls (7.5,1.5) and (7.2,2.8) .. (6.5,2.8)
-                         .. controls (5.5,3.0) and (4.5,2.5) .. (4.5,0.2);
-  \node[white] at (5.75, 3.2) {\small Deformed $\mathcal{B}$};
-
-  % deformed point with rotated triad
-  \fill[white] (5.75,1.5) circle (0.06);
-  \draw[->, thick, teal]   (5.75,1.5) -- (6.5,  1.8) node[right, teal]{\small $R\mathbf{e}_1$};
-  \draw[->, thick, purple] (5.75,1.5) -- (5.45, 2) node[above, purple]{\small $R\mathbf{e}_2$};
-
-  % rotation arrow
-  %\draw[->, thick, orange] (5.75,1.5) arc (0:50:0.5);
-  \node[right, orange] at (5, 1) {\small $R \in SO(3)$};
-  
-
-  % displacement vector
-  \draw[->, dashed, orange] (1.25,1.25) .. controls (2.5,0.5) .. (5.75,1.5)
-    node[midway, below, orange]{\small $\mathbf{u}$};
-
-  % label
-  \node[white] at (3.5, -0.5) {$(\mathbf{u}, R)$ : displacement + microrotation};
-
-\end{tikzpicture}
-```
+[Jupyter: vector Laplacian](http://localhost:8888/lab/tree/EigenvalueVector.ipynb)
 
 
-## Finite Element Triple $(K, P_K, \Sigma_K)$ {style="margin-top: -40px; font-size: 0.75em"}
 
-```{tikz}
-%| fig-align: center
-%| fig-width: 8
-%| fig-height: 4
-\usetikzlibrary{backgrounds}
-\begin{tikzpicture}[background rectangle/.style={fill={rgb,255:red,34;green,32;blue,37}}, show background rectangle]
+## <span class="teal">**OCT problem formulations: Meyer, Lagrange, Bolza**</span> {style="margin-top: -10px; font-size: 0.68em"}
 
-  \definecolor{teal}{RGB}{0,210,210}
-  \definecolor{purple}{RGB}{200,100,255}
-  \definecolor{orange}{RGB}{255,160,50}
-  \definecolor{lgray}{RGB}{180,180,180}
+<div style="margin: 1.2em 0;">
 
-  % domain boundary
-  \draw[thick, white] 
-    (0,0) .. controls (0.5,-0.3) and (3.5,-0.3) .. (4,0)
-          .. controls (4.5,0.5) and (4.3,2.5) .. (4,3)
-          .. controls (3.5,3.3) and (0.5,3.3) .. (0,3)
-          .. controls (-0.3,2.5) and (-0.3,0.5) .. (0,0);
+<span class="teal">**Mayer**</span> — terminal cost only:
+$$
+\min\ \varphi(x(T)) \quad \text{s.t.}\quad \dot x=f(x,u),\ x(0)=x_0
+$$
 
-  % triangles - drawn directly with coordinates
-  % row 1
-  \draw[teal, thin, opacity=0.7] (0.4,0.4) -- (1.3,0.2) -- (1.2,1.1) -- cycle;
-  \draw[teal, thin, opacity=0.7] (1.3,0.2) -- (2.3,0.3) -- (1.2,1.1) -- cycle;
-  \draw[teal, thin, opacity=0.7] (2.3,0.3) -- (2.2,1.0) -- (1.2,1.1) -- cycle;
-  \draw[teal, thin, opacity=0.7] (2.3,0.3) -- (3.3,0.4) -- (2.2,1.0) -- cycle;
-  \draw[teal, thin, opacity=0.7] (3.3,0.4) -- (3.8,1.2) -- (3.2,1.2) -- cycle;
-  \draw[teal, thin, opacity=0.7] (3.3,0.4) -- (2.2,1.0) -- (3.2,1.2) -- cycle;
+<span class="teal">**Lagrange**</span> — running cost only:
+$$
+\min\ \int_0^T L(x,u)\,dt
+$$
 
-  % row 2
-  \draw[teal, thin, opacity=0.7] (0.3,1.3) -- (1.2,1.1) -- (0.4,2.2) -- cycle;
-  \draw[teal, thin, opacity=0.7] (1.2,1.1) -- (1.3,2.1) -- (0.4,2.2) -- cycle;
-  \draw[teal, thin, opacity=0.7] (1.2,1.1) -- (2.2,1.0) -- (1.3,2.1) -- cycle;
-  \draw[teal, thin, opacity=0.7] (2.2,1.0) -- (2.2,2.0) -- (1.3,2.1) -- cycle;
-  \draw[teal, thin, opacity=0.7] (2.2,1.0) -- (3.2,1.2) -- (2.2,2.0) -- cycle;
-  \draw[teal, thin, opacity=0.7] (3.2,1.2) -- (3.1,2.1) -- (2.2,2.0) -- cycle;
-  \draw[teal, thin, opacity=0.7] (3.2,1.2) -- (3.7,2.2) -- (3.1,2.1) -- cycle;
+<span class="teal">**Bolza**</span> — both (the general case):
+$$
+\min\ \varphi(x(T)) + \int_0^T L(x,u)\,dt
+$$
 
-  % row 3
-  \draw[teal, thin, opacity=0.7] (0.4,2.2) -- (1.3,2.1) -- (0.5,3.0) -- cycle;
-  \draw[teal, thin, opacity=0.7] (1.3,2.1) -- (1.4,2.9) -- (0.5,3.0) -- cycle;
-  \draw[teal, thin, opacity=0.7] (1.3,2.1) -- (2.2,2.0) -- (1.4,2.9) -- cycle;
-  \draw[teal, thin, opacity=0.7] (2.2,2.0) -- (2.3,2.9) -- (1.4,2.9) -- cycle;
-  \draw[teal, thin, opacity=0.7] (2.2,2.0) -- (3.1,2.1) -- (2.3,2.9) -- cycle;
-  \draw[teal, thin, opacity=0.7] (3.1,2.1) -- (3.2,2.8) -- (2.3,2.9) -- cycle;
-  \draw[teal, thin, opacity=0.7] (3.1,2.1) -- (3.7,2.2) -- (3.2,2.8) -- cycle;
+<span style="font-size: 0.9em;">
+Reduce Lagrange/Bolza to Mayer: augment state by $\dot z = L(x,u)$, $z(0)=0$.
+</span>
 
-  % highlight element K
-  \fill[teal, opacity=0.15] (1.2,1.1) -- (2.2,1.0) -- (1.3,2.1) -- cycle;
-  \draw[orange, thick] (1.2,1.1) -- (2.2,1.0) -- (1.3,2.1) -- cycle;
-  \node[orange] at (1.55, 1.45) {\small $K$};
+<span style="font-size: 0.9em;">
+Then integral cost is $z(T)$ and terminal cost is $\varphi(x(T),z(T))=\varphi(x(T))+z(T)$.
+</span>
 
-  % nodes - drawn explicitly
-  \fill[white] (0.4,0.4) circle (0.05);
-  \fill[white] (1.3,0.2) circle (0.05);
-  \fill[white] (2.3,0.3) circle (0.05);
-  \fill[white] (3.3,0.4) circle (0.05);
-  \fill[white] (3.8,1.2) circle (0.05);
-  \fill[white] (0.3,1.3) circle (0.05);
-  \fill[white] (1.2,1.1) circle (0.05);
-  \fill[white] (2.2,1.0) circle (0.05);
-  \fill[white] (3.2,1.2) circle (0.05);
-  \fill[white] (3.7,2.2) circle (0.05);
-  \fill[white] (0.4,2.2) circle (0.05);
-  \fill[white] (1.3,2.1) circle (0.05);
-  \fill[white] (2.2,2.0) circle (0.05);
-  \fill[white] (3.1,2.1) circle (0.05);
-  \fill[white] (0.5,3.0) circle (0.05);
-  \fill[white] (1.4,2.9) circle (0.05);
-  \fill[white] (2.3,2.9) circle (0.05);
-  \fill[white] (3.2,2.8) circle (0.05);
+<span style="font-size: 0.9em; display: block; margin-bottom: 1.2em;">
+PMP and HJB are derived in Mayer form.
+</span>
 
-  % Ciarlet node labels
-  \node[purple] at (1.05, 1.05) {\small $a_i$};
-  \node[purple] at (2.1,  0.85) {\small $a_j$};
-  \node[purple] at (1.2,  2.25) {\small $a_k$};
+</div>
 
-  % domain label
-  \node[white] at (2.8, 1.6) {\small $\Omega$};
 
-  % boundary labels
-  \node[lgray] at (-0.6, 1.5) {\small $\Gamma_D$};
-  \node[lgray] at (4.6,  1.5) {\small $\Gamma_N$};
+## <span class="teal">**PMP: Pontryagin's Maximum Principle**</span> {style="margin-top: -10px; font-size: 0.68em"}
 
-  % fixed BC left
-  \draw[lgray] (-0.1,0.4) -- (-0.4,0.55);
-  \draw[lgray] (-0.1,0.4) -- (-0.4,0.25);
-  \draw[lgray] (-0.1,1.3) -- (-0.4,1.45);
-  \draw[lgray] (-0.1,1.3) -- (-0.4,1.15);
-  \draw[lgray] (-0.1,2.2) -- (-0.4,2.35);
-  \draw[lgray] (-0.1,2.2) -- (-0.4,2.05);
-  \draw[lgray] (-0.1,3.0) -- (-0.4,3.15);
-  \draw[lgray] (-0.1,3.0) -- (-0.4,2.85);
-  \draw[lgray] (-0.4, 0.2) -- (-0.4, 3.1);
+<div style="margin: 1em 0;">
 
-  % load arrows right
-  \draw[->, thick, purple] (4.8,0.8) -- (4.1,0.8);
-  \draw[->, thick, purple] (4.8,1.5) -- (4.1,1.5);
-  \draw[->, thick, purple] (4.8,2.2) -- (4.1,2.2);
-  \node[purple] at (5.1, 1.5) {\small $\mathbf{f}$};
+<span class="teal">*Dynamics*</span> $x(t)=f(x(t),u(t))$.
 
-  % Ciarlet triple
-  \node[white] at (2.0, -1) {\small $K = \triangle(a_1, a_2, a_3), \quad P_K = P_1(K), \quad \Sigma_K = \{p(a_1),\, p(a_2),\, p(a_3)\}$};
-\end{tikzpicture}
-```
+Define <span class="teal">*costate (adjoint)*</span> $p(t)$.
 
-- Domain $\Omega$ with boundary $\Gamma_D$​ (Dirichlet) and $\Gamma_N$ (Neumann), and outer loads $\mathbf{f}$
+<span class="teal">*Hamiltonian*</span> (minimize): $H(x,p,u) = L(x,u) + p^\top f(x,u)$.  
 
-- Linear triangle $P_1$: element geometry $K$, local function space $P_K$, degrees of freedom $\Sigma_K$
+If $(x^*,u^*)$ is <span class="teal">*optimal*</span>, there exists $p(t)$ such that:  
 
-- FE space: assemble local triples $(K, P_K, \Sigma_K)$ and enforce continuity across element boundaries
+$$
+\begin{align}
+\dot x^* &= \frac{\partial H}{\partial p} & &\text{state, forward} \\[0.6em]
+\dot p &= -\frac{\partial H}{\partial x} & &\text{adjoint, backward} \\[0.6em]
+u^* &= \arg\min_u H(x^*,p,u) & &\text{optimality, pointwise} \\[0.6em]
+p(T) &= \nabla_x\varphi(x^*(T)) & &\text{transversality, terminal cost}
+\end{align}
+$$
 
-<!--
-## Additional theme classes
+**Two-point BVP**: $x(t=0)$, $p(t=T)$, both ODEs are solved together (shooting).    
 
-### Some extra things you can do with the clean theme
+PMP gives **necessary**, not sufficient, conditions.
 
-Special classes for emphasis
+</div>
 
-- `.alert` class for default emphasis, e.g. [important note]{.alert}.
-- `.fg` class for custom colour, e.g. [important note]{.fg style="--col: #e64173"}.
-- `.bg` class for custom background, e.g. [important note]{.bg style="--col: #e64173"}.
+## <span class="teal">**ANNs as PMP: Backpropagation is the adjoint equation **</span> {style="margin-top: -10px; font-size: .68em"}
 
-Cross-references
+::: {.OCT_ANN-table}
+| **Control theory** | **Deep learning** |
+|---|---|
+| state trajectory $x(t)$ | forward-pass activations $x^{(i)}(t)$ |
+| control $u(t)$ | weights $\theta(t)$ and bias $b(t)$ at `layer' $t$ |
+| dynamics $\dot x = f(x,u)$ | ResNet block $\dot x^{(i)} = \theta(t)\,x^{(i)} + b(t)$  |
+| terminal cost $\varphi(x(T))$ | training loss $\tfrac{1}{n}\sum_i \ell(x^{(i)}(T), y_i)$ |
+| adjoint eq. $\dot p=-\partial H/\partial x$ | **backpropagation** |
+| optimal control $u^*$ | trained weights $\theta^*, b^*$ |
+:::
 
-- `.button` class provides a Beamer-like button, e.g.
-[[Summary]{.button}](#sec-summary)
+<div style="margin-bottom: 1em;">
+Exact in the continuum-depth limit (Weinan E, 2017; Li, Chen, Tai & E, 2018).  \
+PMP $\Rightarrow$ alternative training algorithms exist (e.g. MSA), not just gradient descent.
+</div>
 
-## Want more?
+<div style="margin-bottom: 1em;">
+<span class="teal">**Hamilton-Jacobi-Bellman (HJB):**</span> same Hamiltonian, global instead of local. \ 
+PMP: unknown $(x^*(t),p(t))$, open-loop $u^*(t)$, two ODEs, initial and terminal b.c., one trajectory. \ 
+HJB: unknown $V(x,t)$, feedback $u^*(x,t)$, PDE over all of state space.
+</div>
 
-### See our longer demo slides
+<div style="margin-bottom: 1em;">
+<span class="teal">**Link:**</span> $p(t) \equiv \nabla_xV(x^*(t),t)$ along optimal trajectory (PMP is HJB's characteristics).   \
+<span class="teal">*HJB: sufficient, global, curse of dimensionality. PMP: necessary, local, cheaper.*</span>
+</div>
 
-We've deliberarely kept this template lean, to get you up and running as fast as
-possible.
+## <span class="teal">**LQR, Bilinear Dynamics $\rightarrow$ Differential Geometry**</span> {style="margin-top: -10px; font-size: 0.68em"}
 
-We provide a separate
-[demo template](https://github.com/grantmcdermott/quarto-revealjs-clean-demo),
-with more examples for integrating code, tables, figures, etc.
+<div style="margin-bottom: 1em;">
+<span class="teal">**LQR:**</span> $\dot x=Ax+Bu$, &nbsp; quad. cost $L = x^T Q x + u^T R u$.  &nbsp; Guess $V(t,x)=x^\top P(t)x$ \
+$\Rightarrow$  **Riccati ODE** $-\dot P = A^\top P + PA - PBR^{-1}B^\top P + Q$
+</div>
 
-  - See the live demo slides
-  [here](https://grantmcdermott.com/quarto-revealjs-clean-demo/template.html).
+<div style="margin-bottom: 1em;">
+<span class="teal">**Bilinear scalar:**</span> $\dot x(t)=\theta(t) x(t)$, quad. ansatz fails, change of variables: $z=\log x$. \
+Hopf–Lax reduces HJB to 1d minimization w. const. optimal rate $\theta^*$ and $x(t)=x_0e^{\theta^* t}$. 
+</div>
 
-## Summary {#sec-summary}
+<div style="margin-bottom: 1em;">
+<span class="teal">**Bilinear matrix (ResNets):**</span> $\dot x(t)=\theta(t) x(t)+b(t)$: unconstrained bias needs bang-bang control, Change of Variables (log) only works for diagonal or fixed-direction $\theta$.
+</div>
 
-### A minimalist and elegant presentation theme
+<div style="margin-bottom: 1em;">
+**Non-commuting weights:** flow is a time-ordered exponential (Magnus expansion).
 
-The Quarto reveal.js clean theme aims to be a minimalist and elegant presention
-theme. Here are some options to get you started:
+**Reachability:** given by iterated Lie brackets, not just their span (Chow–Rashevskii).
 
-Add the theme to an existing project.
+**Curvature:** $\theta(t)$ is the connection - rule for moving the state forward to the next layer, non-commuting weights curve space of reachable networks, failure-to-close: holonomy
 
-```{.bash}
-quarto install extension grantmcdermott/quarto-revealjs-clean
-```
+**Depth vs. width:** Curvature lets a network trade width for depth: more layers, each a different weight direction, reach nearly as much of the space via iterated brackets.
+</div>
 
-... or, create a new project using this slide deck as a lean template.
+No known closed-form value function for the general case — handled numerically (gradient descent, or other PMP-based alternatives).
 
-```{.bash}
-quarto use template grantmcdermott/quarto-revealjs-clean
-```
-
-... or, create a new project using the demo slide deck as a full template.
-
-```{.bash}
-quarto use template grantmcdermott/quarto-revealjs-clean-demo
-```
--->

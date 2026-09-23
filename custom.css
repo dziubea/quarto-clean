@@ -5,7 +5,6 @@
   font-weight: 700;
 }
 .reveal #title-slide .subtitle {
-  margin-top: 1em;
   font-size: 1.5em;
   color: #002b36;
 }
@@ -13,12 +12,13 @@
   font-size: 0.7em;
   color: #002b36;
 }
-.reveal .tiny-subtitle {
-  font-size: 0.4em;
-  color: #36566f;
-}
-.reveal #title-slide .subtitle {
+.reveal #title-slide .date {
+  font-size: 0.7em;
   margin-top: 1em;
+  white-space: nowrap;
+}
+.reveal #title-slide .date::after {
+  content: " - Union College Mathematics Conference";
 }
 
 .reveal {
@@ -35,32 +35,122 @@
   text-shadow: none;
 }
 
-.reveal a {
+.reveal .teal {
+  color: #0f766e;
+  font-weight: 400;
+}
+.reveal .violet {
+  color: #5b2a86;
+  font-weight: 400;
+}
+.reveal .orange {
   color: #ff8c00;
+  font-weight: 400;
 }
+.reveal h2 { color:"orange"; }
 
-.reveal strong {
-  color: #002b36;
-}
+.reveal a { color:"orange"; font-size: 1.2em; }
 
-.reveal .subtitle {
-  color: #002b36;
+.hist-date { font-size: 0.75em; opacity: 0.75; }
+
+.reveal table {
   font-size: 0.8em;
+  width: 110%;
+  max-width: 110%;
+  table-layout: fixed;
+}
+.reveal table th,
+.reveal table td {
+  padding: 0.2em 0.5em;
+}
+.reveal table thead th {
+  color: #165b33;
+}
+
+.reveal .geometric-table table {
+  width: 110%;
+  max-width: 110%;
+  margin-left: -3.5%;
+  margin-right: auto;
+}
+.reveal .geometric-table table th:nth-child(1),
+.reveal .geometric-table table td:nth-child(1) {
+  width: 6%;
+}
+.reveal .geometric-table table th:nth-child(2),
+.reveal .geometric-table table td:nth-child(2) {
+  width: 38%;
+}
+.reveal .geometric-table table th:nth-child(3),
+.reveal .geometric-table table td:nth-child(3) {
+  width: 44%;
+}
+
+.reveal .methods-table table {
+  width: 110%;
+  max-width: 110%;
+  margin-left: -3.5%;
+  margin-right: auto;
+}
+.reveal .methods-table table th:nth-child(1),
+.reveal .methods-table table td:nth-child(1) {
+  width: 10%;
+}
+.reveal .methods-table table th:nth-child(2),
+.reveal .methods-table table td:nth-child(2) {
+  width: 36%;
+}
+.reveal .methods-table table th:nth-child(3),
+.reveal .methods-table table td:nth-child(3) {
+  width: 38%;
+}
+
+.reveal .OCT_ANN-table { margin: 0.5em 0 0.9em; }
+
+.OCT_ANN-table table { font-size: .78em; }
+
+.reveal .OCT_ANN-table table {
+  width: 80%;
+  max-width: 100%;
+  margin: 0 auto;
+  line-height: 1.5;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.reveal .OCT_ANN-table th,
+.reveal .OCT_ANN-table td {
+  padding: 0.28em 0.45em;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(15, 118, 110, 0.18);
+}
+
+.reveal .OCT_ANN-table th {
+  color: "teal";
+  background: rgba(15, 118, 110, 0.05);
+}
+
+.reveal .OCT_ANN-table td:first-child,
+.reveal .OCT_ANN-table th:first-child {
+  width: 52%;
+}
+
+.reveal .OCT_ANN-table td:last-child,
+.reveal .OCT_ANN-table th:last-child {
+  width: 48%;
 }
 
 
-.reveal #title-slide .date {
-  font-size: 0.7em;
-  margin-top: 1em;
-  white-space: nowrap;
+.reveal .fg {
+  color: var(--col, inherit);
 }
-.reveal #title-slide .date::after {
-  content: " - Union College Mathematics Conference";
+.reveal .bg {
+  background-color: var(--col, transparent);
+  color: white;
+  padding: 0.08em 0.35em;
+  border-radius: 0.2em;
 }
 
-
-.reveal h2 { color: 
-#ff8c00; }
 
 .reveal ul {
   margin-top: 0px;
